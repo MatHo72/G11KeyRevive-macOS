@@ -18,19 +18,11 @@ It can't record macros with several steps. A key sends one combination, but a sh
 ## Requirements
 
 - A Logitech G11 (USB ID `046d:c225`). Other G-series keyboards are not supported.
-- macOS 13 or later. It has only been tested on macOS 26 with Apple silicon.
-- Xcode or its command line tools, to build the app. There is no ready-made download yet. To get the command line tools, run `xcode-select --install`.
+- macOS 13 or later. It has only been tested on macOS 26 with Apple silicon. The download also contains an Intel version, which is untested.
 
 ## Install
 
-1. In Terminal, download the project and build the app:
-
-   ```
-   git clone https://github.com/MatHo72/G11KeyRevive-macOS.git
-   cd G11KeyRevive-macOS
-   ./scripts/build-app.sh
-   open ~/Applications/G11KeyRevive.app
-   ```
+1. Download the zip file from the [latest release](https://github.com/MatHo72/G11KeyRevive-macOS/releases/latest), open it, and move `G11KeyRevive.app` to your Applications folder. Then open the app. It is signed and notarized by Apple.
 
 2. In **System Settings → Privacy & Security**, turn on G11 KeyRevive under both:
    - **Input Monitoring**, so it can read the G-keys
@@ -39,8 +31,6 @@ It can't record macros with several steps. A key sends one combination, but a sh
 3. If macOS asks to restart the app, let it. Otherwise quit it from the menu bar and open it again.
 
 The settings window says "G11 connected" when the app has found the keyboard.
-
-Without an Apple Development certificate, macOS forgets the two permissions each time you rebuild the app. Remove G11 KeyRevive from both lists and add it again.
 
 ## Use
 
@@ -54,20 +44,12 @@ If the menu bar is full and the icon is hidden, open the app again to show the s
 
 ## Update
 
-In the project folder, run:
-
-```
-git pull
-./scripts/build-app.sh
-open ~/Applications/G11KeyRevive.app
-```
-
-Your settings are kept.
+Quit the app from the menu bar, then download the latest release and replace the old app with it. Your settings are kept.
 
 ## Uninstall
 
 1. Turn off **Start at login** in the settings window, then quit the app from the menu bar. The G-keys go back to sending F1–F12 and 1–6.
-2. Delete `G11KeyRevive.app` from the Applications folder in your home folder.
+2. Delete `G11KeyRevive.app` from your Applications folder.
 3. To remove your settings too, delete `~/Library/Application Support/G11KeyRevive`.
 4. Remove G11 KeyRevive from Input Monitoring and Accessibility in System Settings.
 
@@ -75,6 +57,7 @@ Your settings are kept.
 
 - **The G-keys do nothing.** Close the settings window and try again. If that doesn't help, check both permissions above and restart the app.
 - **Opening apps works, but key combinations don't.** The Accessibility permission is missing. Turn it off and on again.
+- **A key combination does something else, such as switching windows.** macOS already uses it. Several combinations of Control and an F-key are taken, for example ⌃F4 and ⌃⇧F4. Choose another combination, or turn off the macOS shortcut in **System Settings → Keyboard → Keyboard Shortcuts**.
 - **The G-keys type F1–F12 or numbers.** The app isn't running or hasn't connected. This is how the keyboard works on its own, and it goes back to this when you quit the app.
 - **The Windows and Application keys don't work.** Set the PC/Joystick switch on the keyboard to **PC**.
 
@@ -100,6 +83,21 @@ Settings are stored in `~/Library/Application Support/G11KeyRevive/config.json`.
 Don't use `g11ctl run` while the app is running, or every action happens twice. `list` and `watch` accept `--all` to include other Logitech devices. `watch --all` also prints everything you type on the regular keys, so be careful where you share its output.
 
 See [config.example.json](config.example.json) for the file format. Key names refer to positions on a US keyboard.
+
+## Build it yourself
+
+You need Xcode or its command line tools (`xcode-select --install`).
+
+```
+git clone https://github.com/MatHo72/G11KeyRevive-macOS.git
+cd G11KeyRevive-macOS
+./scripts/build-app.sh
+open ~/Applications/G11KeyRevive.app
+```
+
+This installs the app in the Applications folder in your home folder. Remove the downloaded version first, so you don't have two copies.
+
+Without an Apple Development certificate, macOS forgets the two permissions each time you rebuild the app. Remove G11 KeyRevive from both lists and add it again.
 
 ## How it works
 

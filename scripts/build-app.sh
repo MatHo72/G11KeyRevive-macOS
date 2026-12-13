@@ -5,26 +5,8 @@
 set -euo pipefail
 cd "${0:A:h}/.."
 
-swift build -c release --product G11KeyRevive
+scripts/bundle.sh "${VERSION:-0.0.0}"
 app=.build/G11KeyRevive.app
-rm -rf "$app"
-mkdir -p "$app/Contents/MacOS"
-cp .build/release/G11KeyRevive "$app/Contents/MacOS/G11KeyRevive"
-cat > "$app/Contents/Info.plist" <<'PLIST'
-<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0"><dict>
-  <key>CFBundleIdentifier</key><string>app.g11keyrevive</string>
-  <key>CFBundleName</key><string>G11 KeyRevive</string>
-  <key>CFBundleExecutable</key><string>G11KeyRevive</string>
-  <key>CFBundlePackageType</key><string>APPL</string>
-  <key>CFBundleShortVersionString</key><string>1.0</string>
-  <key>CFBundleVersion</key><string>1</string>
-  <key>CFBundleDevelopmentRegion</key><string>en</string>
-  <key>LSMinimumSystemVersion</key><string>13.0</string>
-  <key>LSUIElement</key><true/>
-</dict></plist>
-PLIST
 
 identity=${SIGN_IDENTITY:-$(security find-identity -v -p codesigning | awk '/Apple Development/ {print $2; exit}')}
 codesign --force --sign "${identity:--}" "$app"
