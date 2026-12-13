@@ -1,0 +1,9 @@
+.build/
+.swiftpm/
+*.xcodeproj
+.DS_Store
+
+# Personal files that shouldn't be published
+/config.json
+/CLAUDE.md
+/.vscode/
